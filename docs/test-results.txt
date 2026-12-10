@@ -1,0 +1,17 @@
+PASS: nested size, Cyrillic, empty directory, links, validation, cancellation
+
+[normal]
+files=2 logical=4572 allocated_known=4096 missing=0 errors=0 skipped=1
+exit=0
+
+[empty]
+files=0 logical=0 allocated_known=0 missing=0 errors=0 skipped=0
+exit=0
+
+[missing]
+Путь не найден или элемент был удалён.
+exit=2
+
+[blocked]
+files=2 logical=4572 allocated_known=4096 missing=0 errors=1 skipped=1
+exit=0

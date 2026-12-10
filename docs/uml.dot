@@ -1,0 +1,16 @@
+digraph G {
+ graph [dpi=160, rankdir=TB, nodesep=.24, ranksep=.5, bgcolor="white"];
+ node [shape=record, fontname="DejaVu Sans", fontsize=11];
+ edge [fontname="DejaVu Sans",fontsize=9];
+ app [label="{App|окно Swing|start() / showEntry()}"];
+ scan [label="{Scanner|обход Java NIO|scan()}"];
+ walk [label="{Scanner.Walk|стек каталогов|visitFile() / postVisitDirectory()}"];
+ native [label="{Allocation|Windows и Linux|bytes() / reparsePoint()}"];
+ tree [label="{TreeEntries|модель JTree|getChild() / getRoot()}"];
+ entry [label="{Entry|путь, тип, свойства, статистика|add() / sort()}"];
+ {rank=same; scan; tree;}
+ {rank=same; native; entry;}
+ app -> scan [label="использует"]; app -> tree [label="создаёт"];
+ scan -> walk [label="создаёт"]; walk -> native [label="использует"];
+ walk -> entry [label="строит"]; tree -> entry [label="показывает"]; entry -> entry [label="дети"];
+}

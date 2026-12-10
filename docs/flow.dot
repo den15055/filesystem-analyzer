@@ -1,0 +1,16 @@
+digraph G {
+ graph [dpi=160, nodesep=.25, ranksep=.40, bgcolor="white"];
+ node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded"];
+ edge [fontname="DejaVu Sans", fontsize=9];
+ start [label="Ввести или выбрать папку"];
+ check [label="Путь указывает на\nобычный каталог?", shape=diamond];
+ err [label="Показать причину ошибки"];
+ begin [label="Запустить обход в SwingWorker"];
+ more [label="Есть следующий элемент?", shape=diamond];
+ info [label="Обработать событие дерева:\nфайл, каталог, ссылка или ошибка"];
+ sum [label="Завершить каталог:\nпередать суммы родителю"];
+ done [label="Построить JTree и показать итог"];
+ start -> check; check -> err [label="нет"]; check -> begin [label="да"];
+ begin -> more; more -> info [label="да"]; info -> sum; sum -> more [constraint=false];
+ more -> done [label="нет"];
+}
